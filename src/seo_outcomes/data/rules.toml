@@ -1,0 +1,327 @@
+# The audit's rules and the sources behind them.
+#
+# level   official = a search engine or standards body documents the behaviour
+#         judgment = the fact is observed, but calling it a problem is this project's view
+# kind    fault  = observed and wrong on its own terms
+#         review = observed, but it may be intended; a person decides
+#         choice = a policy decision, reported for information only
+
+[sources.google-robots-meta]
+title = "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+page_updated = 2026-03-24
+checked = 2027-01-01
+limits = "Describes Google. Other search engines may support fewer directives."
+
+[sources.google-sitemap]
+title = "Build and submit a sitemap"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+page_updated = 2026-12-07
+checked = 2027-01-01
+limits = "Listing a URL is a weak hint and does not guarantee crawling or indexing."
+
+[sources.google-http]
+title = "How HTTP status codes, and network and DNS errors affect Google Search"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/crawling-indexing/http-network-errors"
+page_updated = 2026-02-04
+checked = 2027-01-01
+limits = "Google follows up to 10 redirect hops, so a short chain is untidy and not fatal."
+
+[sources.google-canonical]
+title = "How to specify a canonical URL"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+checked = 2027-01-01
+limits = "A canonical is a strong hint. Google can choose another URL."
+
+[sources.google-title]
+title = "Influencing your title links in search results"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/appearance/title-link"
+page_updated = 2025-12-10
+checked = 2027-01-01
+limits = "Google sets no length limit for title elements, so this project does not check length."
+
+[sources.google-robots-txt]
+title = "How Google interprets the robots.txt specification"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt"
+page_updated = 2026-12-04
+checked = 2027-01-01
+limits = "Long outages are handled differently from short ones."
+
+[sources.google-robots-intro]
+title = "Introduction to robots.txt"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+checked = 2027-01-01
+limits = "Blocking unimportant resources is fine. Only a rendering test shows whether a file matters."
+
+[sources.google-links]
+title = "SEO link best practices for Google"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+page_updated = 2025-12-10
+checked = 2027-01-01
+limits = "Applies to pages you care about. Some pages are left unlinked on purpose."
+
+[sources.google-structured-data]
+title = "General structured data guidelines"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+page_updated = 2026-07-10
+checked = 2027-01-01
+limits = "Valid markup does not guarantee a rich result."
+
+[sources.google-images]
+title = "Image SEO best practices"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/appearance/google-images"
+checked = 2027-01-01
+limits = "Does not cover decorative images. See the W3C source."
+
+[sources.w3c-decorative]
+title = "Decorative Images"
+publisher = "W3C Web Accessibility Initiative"
+url = "https://www.w3.org/WAI/tutorials/images/decorative/"
+checked = 2027-01-01
+limits = "Accessibility guidance. It makes no claim about rankings."
+
+[sources.openai-bots]
+title = "Overview of OpenAI Crawlers"
+publisher = "OpenAI"
+url = "https://developers.openai.com/api/docs/bots"
+checked = 2027-01-01
+limits = "Allowing the bot makes a page eligible. It does not promise a citation."
+
+[sources.anthropic-bots]
+title = "Does Anthropic crawl data from the web, and how can site owners block the crawler?"
+publisher = "Anthropic"
+url = "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+checked = 2027-01-01
+limits = "Allowing the bot makes a page eligible. It does not promise a citation."
+
+[sources.perplexity-bots]
+title = "Perplexity Crawlers"
+publisher = "Perplexity"
+url = "https://docs.perplexity.ai/guides/bots"
+checked = 2027-01-01
+limits = "Allowing the bot makes a page eligible. It does not promise a citation."
+
+[sources.google-starter]
+title = "SEO Starter Guide"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+checked = 2027-01-01
+limits = "Describes Google Search only."
+
+[sources.google-ai-guide]
+title = "Optimizing your website for generative AI features on Google Search"
+publisher = "Google Search Central"
+url = "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+checked = 2027-01-01
+limits = "Describes Google Search. Other AI services may read files that Google ignores."
+
+[rules.robots-unavailable]
+name = "robots.txt cannot be read"
+severity = "critical"
+kind = "fault"
+level = "official"
+sources = ["google-robots-txt"]
+why = "Google stops crawling a site for a time when robots.txt returns a server error, 429 or no answer."
+fix = "Make /robots.txt return 200 with your rules, or 404 if you have none."
+verify = "Request /robots.txt and confirm the status is 200 or 404."
+
+[rules.broken-link]
+name = "Internal link to a broken page"
+severity = "high"
+kind = "fault"
+level = "official"
+sources = ["google-http"]
+why = "Visitors reach an error, and Google ignores the content of pages that return 4xx or 5xx."
+fix = "Point the link at a working page, or remove it. Redirect the old address only if a close replacement exists."
+verify = "Run the audit again and confirm the URL is no longer linked or returns 200."
+
+[rules.redirect-loop]
+name = "Redirects that never finish"
+severity = "high"
+kind = "fault"
+level = "official"
+sources = ["google-http"]
+why = "Crawlers stop after about 10 hops, so the page is never reached."
+fix = "Correct the redirect rules so the address ends at one page that returns 200."
+verify = "Request the URL and confirm it ends at 200."
+
+[rules.canonical-target-error]
+name = "Canonical points to a page that does not work"
+severity = "high"
+kind = "fault"
+level = "official"
+sources = ["google-canonical", "google-http"]
+why = "The page asks search engines to index another address, and that address returns an error."
+fix = "Point the canonical at a page that returns 200. For a unique page, that is normally the page itself."
+verify = "Open the canonical URL and confirm it returns 200."
+
+[rules.noindex-in-sitemap]
+name = "Page is in the sitemap and also noindexed"
+severity = "high"
+kind = "review"
+level = "official"
+sources = ["google-robots-meta", "google-sitemap"]
+why = "The sitemap says the page should appear in search, and noindex keeps it out. One of the two is a mistake."
+fix = "Remove the noindex if the page should be found in search. Otherwise remove it from the sitemap."
+verify = "Inspect the URL in Search Console and confirm the indexing state you want."
+
+[rules.canonical-conflict]
+name = "Page names more than one canonical"
+severity = "medium"
+kind = "fault"
+level = "official"
+sources = ["google-canonical"]
+why = "Google advises against naming different canonical URLs for the same page."
+fix = "Keep one canonical, in the HTML or in the HTTP header."
+verify = "View the source and headers, and confirm one canonical URL remains."
+
+[rules.sitemap-url-error]
+name = "Sitemap lists a URL that is broken or redirects"
+severity = "medium"
+kind = "fault"
+level = "official"
+sources = ["google-sitemap", "google-http"]
+why = "A sitemap should list only the canonical URLs you want in search results."
+fix = "Remove the URL from the sitemap, or replace it with the final address."
+verify = "Run the audit again, or read the sitemap report in Search Console."
+
+[rules.sitemap-url-blocked]
+name = "Sitemap lists a URL that robots.txt blocks"
+severity = "medium"
+kind = "review"
+level = "official"
+sources = ["google-sitemap", "google-robots-intro"]
+why = "Google is invited to a page that it is not allowed to read."
+fix = "Allow the URL in robots.txt if it should be indexed. Otherwise remove it from the sitemap."
+verify = "Inspect the URL in Search Console and check whether crawling is allowed."
+
+[rules.orphan-page]
+name = "Sitemap page with no internal link"
+severity = "medium"
+kind = "review"
+level = "official"
+sources = ["google-links"]
+why = "Google says every page you care about should have a link from at least one other page on your site."
+fix = "Link to the page from a related page, using words that describe it."
+verify = "Run the audit again and confirm the page is no longer listed."
+
+[rules.title-missing]
+name = "Page without a title"
+severity = "medium"
+kind = "fault"
+level = "official"
+sources = ["google-title"]
+why = "Google says every page should have a title, and builds one from other text when it is missing."
+fix = "Add a title that describes this page."
+verify = "View the source and confirm the title element has text."
+
+[rules.title-duplicate]
+name = "Pages that share one title"
+severity = "medium"
+kind = "review"
+level = "official"
+sources = ["google-title"]
+why = "Google advises distinct titles, because identical ones make pages hard to tell apart."
+fix = "Write a title for each page that says what is different about it. If the pages are true duplicates, merge them."
+verify = "Run the audit again and confirm the pages are no longer grouped."
+
+[rules.jsonld-invalid]
+name = "Structured data that cannot be read"
+severity = "medium"
+kind = "fault"
+level = "official"
+sources = ["google-structured-data"]
+why = "The JSON-LD block has a syntax error, so nothing in it can be used."
+fix = "Correct the syntax at the position shown."
+verify = "Test the page in Google's Rich Results Test."
+
+[rules.resources-blocked]
+name = "robots.txt blocks a style or script file"
+severity = "medium"
+kind = "review"
+level = "official"
+sources = ["google-robots-intro"]
+why = "Google advises against blocking files when their absence makes a page harder to understand."
+fix = "Allow the file, unless the page works and reads the same without it."
+verify = "Use URL Inspection in Search Console and compare the rendered page with what visitors see."
+
+[rules.soft-404]
+name = "Missing pages do not return an error"
+severity = "medium"
+kind = "fault"
+level = "official"
+sources = ["google-http"]
+why = "An address that does not exist answered with success. Google calls this a soft 404."
+fix = "Return 404 or 410 for addresses that do not exist."
+verify = "Request a made-up address and confirm the status is 404."
+
+[rules.redirect-chain]
+name = "Internal link goes through several redirects"
+severity = "low"
+kind = "fault"
+level = "judgment"
+sources = ["google-http"]
+why = "Each hop slows the visitor. Google follows up to 10, so this is tidying and not an emergency."
+fix = "Link straight to the final address."
+verify = "Run the audit again and confirm the URL is no longer listed."
+
+[rules.image-alt-missing]
+name = "Images without an alt attribute"
+severity = "low"
+kind = "fault"
+level = "official"
+sources = ["w3c-decorative", "google-images"]
+why = "Some screen readers announce the file name when alt is missing. Google also uses alt text to understand images."
+fix = "Describe the image in alt. Use an empty alt (alt=\"\") when it is only decoration."
+verify = "Run the audit again and confirm the page is no longer listed."
+
+[rules.ai-search-bot-blocked]
+name = "AI search crawler is blocked"
+severity = "info"
+kind = "choice"
+level = "official"
+sources = ["openai-bots", "anthropic-bots", "perplexity-bots"]
+why = "These bots fetch pages for AI search results, and are separate from the bots that collect training data."
+fix = "Nothing to fix if this is your policy. To be eligible for those results, allow the bot in robots.txt."
+verify = "Read robots.txt and confirm the rule for each bot matches your policy."
+
+# Things many tools flag and this one leaves alone on purpose.
+[[not_checked]]
+what = "More than one H1, or heading order"
+because = "Google says there is no ideal number of headings and their order does not matter to Search."
+sources = ["google-starter"]
+
+[[not_checked]]
+what = "Low word count"
+because = "Google says length alone does not affect ranking and there is no magic word count."
+sources = ["google-starter"]
+
+[[not_checked]]
+what = "Missing llms.txt"
+because = "Google Search does not use it. You can publish one for other services."
+sources = ["google-ai-guide"]
+
+[[not_checked]]
+what = "Title length"
+because = "Google sets no limit. Long titles can be cut off on screen."
+sources = ["google-title"]
+
+[[not_checked]]
+what = "Missing meta keywords"
+because = "Google Search does not use the tag."
+sources = ["google-starter"]
+
+[[not_checked]]
+what = "An E-E-A-T score"
+because = "Google says E-E-A-T is not a ranking factor, so a number would claim more than anyone knows."
+sources = ["google-starter"]

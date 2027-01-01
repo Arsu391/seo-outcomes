@@ -1,0 +1,72 @@
+# Kinds of change an entry can record, and what official sources say about each one.
+# `position` is a summary in our own words. An entry measures what happened; it does not test the source.
+
+[types.title-rewrite]
+name = "Title rewritten"
+position = "Google recommends distinct, descriptive titles and may show other text instead."
+sources = ["google-title"]
+
+[types.internal-links-added]
+name = "Internal links added to existing pages"
+position = "Google says every page you care about should be linked from at least one other page."
+sources = ["google-links"]
+
+[types.orphan-page-linked]
+name = "Unlinked page given its first internal links"
+position = "Google says every page you care about should be linked from at least one other page."
+sources = ["google-links"]
+
+[types.content-refreshed]
+name = "Content corrected, updated or extended"
+position = "Google says length alone does not affect ranking. No source promises a gain from an update."
+sources = ["google-starter"]
+
+[types.content-consolidated]
+name = "Overlapping pages merged into one"
+position = "Google treats a redirect as a strong signal for which address to keep."
+sources = ["google-canonical"]
+
+[types.canonical-fixed]
+name = "Canonical corrected"
+position = "Google treats a canonical as a strong hint, weaker than a redirect."
+sources = ["google-canonical"]
+
+[types.noindex-removed]
+name = "Unwanted noindex removed"
+position = "A page with noindex is kept out of Google's results."
+sources = ["google-robots-meta"]
+
+[types.redirects-cleaned]
+name = "Redirect chains or loops fixed"
+position = "Google follows up to 10 redirect hops."
+sources = ["google-http"]
+
+[types.structured-data-added]
+name = "Structured data added or corrected"
+position = "Google says it can make a page eligible for rich results, without a guarantee, and is not needed for AI features."
+sources = ["google-structured-data", "google-ai-guide"]
+
+[types.image-alt-added]
+name = "Alt text added to images"
+position = "Google uses alt text to understand images. W3C asks for it for accessibility."
+sources = ["google-images", "w3c-decorative"]
+
+[types.heading-restructure]
+name = "Headings reorganised"
+position = "Google says the number and order of headings do not matter to Search. Readers may still benefit."
+sources = ["google-starter"]
+
+[types.llms-txt-added]
+name = "llms.txt published"
+position = "Google Search does not use it."
+sources = ["google-ai-guide"]
+
+[types.ai-search-bot-allowed]
+name = "AI search crawler allowed in robots.txt"
+position = "OpenAI, Anthropic and Perplexity each document a bot for search results."
+sources = ["openai-bots", "anthropic-bots", "perplexity-bots"]
+
+[types.other]
+name = "Something else"
+position = "Describe the change in the summary."
+sources = []
