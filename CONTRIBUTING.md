@@ -2,6 +2,8 @@
 
 There are four ways to help. Only two of them need code.
 
+New here? Start with a [good first issue](https://github.com/Arsu391/seo-outcomes/labels/good%20first%20issue). [MAINTAINING.md](MAINTAINING.md) says how contributions are reviewed and how long a reply may take.
+
 ## Add a measured change
 
 1. Start an entry **before** you know the result:

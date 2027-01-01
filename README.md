@@ -103,7 +103,7 @@ The [skills](skills) folder holds three skills in the open [Agent Skills](https:
 - [Benchmark](docs/benchmark.md)
 - [Limits](docs/limits.md)
 - [Privacy](docs/privacy.md)
-- [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md)
+- [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [how the project is maintained](MAINTAINING.md)
 
 ## Contribute
 

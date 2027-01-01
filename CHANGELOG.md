@@ -2,6 +2,11 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may change commands or file formats, and the change will be listed here.
 
+## Unreleased
+
+- Added a maintenance plan.
+- The issue forms now use labels that exist.
+
 ## 0.1.0 - 2027-01-01
 
 First version.
