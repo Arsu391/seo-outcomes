@@ -1,0 +1,28 @@
+# INVENTED EXAMPLE. This is not a real site or a real result.
+format = 1
+id = "example-title-rewrite"
+type = "title-rewrite"
+status = "planned"
+design = "planned"
+
+[site]
+label = "Example workshop blog (invented)"
+kind = "blog"
+named = false
+cleared = true
+
+[change]
+summary = "Rewrote 12 guide titles to start with the question the guide answers."
+reason = "The old titles began with the brand name, so the subject was cut off in results."
+date = 2026-09-07
+
+[plan]
+registered = 2026-09-04
+changed_pages = "All guides whose title began with the brand name."
+control_pages = "The 12 guides closest in age and traffic whose titles did not."
+metric = "clicks"
+before = [2026-08-10, 2026-09-06]
+after = [2026-09-14, 2026-10-11]
+
+[context]
+other_changes = ["None known (invented example)."]

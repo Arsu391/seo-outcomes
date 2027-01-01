@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "seo-outcomes audit report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "tool", "version", "start", "pages_read", "urls_requested", "complete", "findings", "unverified", "sitemap_problems"],
+  "properties": {
+    "format": { "const": 1 },
+    "tool": { "const": "seo-outcomes" },
+    "version": { "type": "string" },
+    "start": { "type": "string" },
+    "pages_read": { "type": "integer", "minimum": 0 },
+    "urls_requested": { "type": "integer", "minimum": 0 },
+    "complete": { "type": "boolean", "description": "false when the crawl stopped early" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "url", "evidence", "severity", "kind"],
+        "properties": {
+          "rule": { "type": "string" },
+          "url": { "type": "string" },
+          "evidence": { "type": "string", "minLength": 1 },
+          "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+          "kind": { "enum": ["fault", "review", "choice"] }
+        }
+      }
+    },
+    "unverified": { "type": "array", "items": { "type": "string" } },
+    "sitemap_problems": { "type": "array", "items": { "type": "string" } }
+  }
+}
