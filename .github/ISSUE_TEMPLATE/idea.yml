@@ -1,6 +1,6 @@
 name: Idea or source correction
 description: Suggest a rule, a change type, or a better source
-labels: [idea]
+labels: [enhancement]
 body:
   - type: textarea
     id: idea

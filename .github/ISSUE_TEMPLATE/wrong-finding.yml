@@ -1,6 +1,6 @@
 name: Wrong or missed finding
 description: The audit reported something that is correct, or missed a real fault
-labels: [audit]
+labels: [bug]
 body:
   - type: dropdown
     id: kind
