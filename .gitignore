@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Search Console exports and other private data
+private/
+
+# Audit reports
+/audit-*/
+.DS_Store
