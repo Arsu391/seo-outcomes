@@ -1,0 +1,23 @@
+name: Wrong or missed finding
+description: The audit reported something that is correct, or missed a real fault
+labels: [audit]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options: [It reported something that is correct, It missed a real fault]
+    validations: { required: true }
+  - type: input
+    id: rule
+    attributes: { label: Rule name, description: "From the report, such as broken-link" }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Smallest example that shows it
+      description: The HTML, headers or robots.txt lines. Remove private details.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, description: "From seo-outcomes --version" }
+    validations: { required: true }

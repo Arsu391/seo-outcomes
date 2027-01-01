@@ -1,0 +1,16 @@
+name: Bug
+description: A command fails or gives a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What did you run and what happened?, description: Paste the command and its full output. Remove private details. }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect? }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: seo-outcomes version, Python version and operating system }
+    validations: { required: true }

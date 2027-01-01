@@ -1,0 +1,11 @@
+name: Idea or source correction
+description: Suggest a rule, a change type, or a better source
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What should change, and why? }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Source, description: A link to official documentation or research. Say so if it is your own experience. }
